@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Porsche Brasil · Dashboard de Vendas</title>
+<style>
+:root{--bg:#f5f5f5;--card:#fff;--ink:#010205;--mut:#6b6d70;--line:#e3e4e5;--red:#d5001c;--bar:#010205;--hl:#d5001c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e12;--card:#18181d;--ink:#f2f2f2;--mut:#9a9ca0;--line:#2c2c32;--bar:#c9cacc}}
+:root[data-theme="dark"]{--bg:#0e0e12;--card:#18181d;--ink:#f2f2f2;--mut:#9a9ca0;--line:#2c2c32;--bar:#c9cacc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Porsche Next","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.45}
+header{background:#010205;color:#fff;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+:root{--gr:#009c3b;--ye:#ffdf00;--bl:#002776}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bl:#3b5fc7}}
+:root[data-theme="dark"]{--bl:#3b5fc7}
+.flag{height:4px;background:linear-gradient(90deg,var(--gr) 0 34%,var(--ye) 34% 67%,var(--bl) 67%)}
+.brand{font-size:22px;letter-spacing:.42em;font-weight:700}
+header small{color:#a9abae;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+main{max-width:1280px;margin:0 auto;padding:24px 20px 48px}
+h1{font-size:30px;font-weight:600;margin:8px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 20px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;background:var(--card);padding:16px;border:1px solid var(--line);margin-bottom:20px}
+label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:4px}
+select,input,button{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:0}
+select:focus,input:focus,button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+button.reset{background:var(--ink);color:var(--bg);cursor:pointer;border-color:var(--ink);align-self:end;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+button.reset:hover{background:var(--red);border-color:var(--red);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);padding:16px}
+.kpi:nth-child(3n+1){border-top-color:var(--gr)}.kpi:nth-child(3n+2){border-top-color:var(--ye)}.kpi:nth-child(3n){border-top-color:var(--bl)}
+.card h2::before{content:"";display:inline-block;width:8px;height:8px;background:var(--gr);margin-right:8px}
+.card:nth-of-type(even) h2::before{background:var(--ye)}
+.in:nth-child(3n+1){border-left-color:var(--gr)}.in:nth-child(3n+2){border-left-color:var(--ye)}.in:nth-child(3n){border-left-color:var(--bl)}
+.kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.kpi .v{font-size:26px;font-weight:600;margin-top:4px;overflow-wrap:anywhere}
+.kpi .s{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);padding:18px;min-width:0}
+.card h2{font-size:15px;margin:0 0 2px;text-transform:uppercase;letter-spacing:.06em}
+.card p.q{margin:0 0 14px;color:var(--mut);font-size:12px}
+.row{display:grid;grid-template-columns:130px 1fr 38px;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.row .t{height:14px;background:var(--line)}
+.row .t i{display:block;height:100%;background:var(--bar)}
+.row.top .t i{background:var(--hl)}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:flex-end;gap:10px;height:190px;padding-top:8px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px}
+.col i{width:100%;background:var(--bar);display:block;min-height:2px}
+.col.top i{background:var(--hl)}
+.col b{margin-bottom:4px}
+.col em{font-style:normal;color:var(--mut);margin-top:6px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);padding:8px;border-bottom:2px solid var(--ink)}
+td{padding:9px 8px;border-bottom:1px solid var(--line)}
+tr.c{cursor:pointer}tr.c:hover td{background:var(--bg)}
+td.n{font-variant-numeric:tabular-nums;text-align:right}th.n{text-align:right}
+.more{margin-top:12px;width:auto;cursor:pointer;background:none;border:1px solid var(--ink);padding:8px 16px;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.in{border-left:3px solid var(--red);padding:4px 0 4px 12px}
+.in b{display:block;font-size:13px}
+.in span{color:var(--mut);font-size:13px}
+.note{color:var(--mut);font-size:12px;margin-top:14px}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.row{grid-template-columns:100px 1fr 32px}header{padding:14px 16px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="brand">PORSCHE</div><small>Brasil · Painel comercial</small></header><div class="flag" aria-hidden="true"></div>
+<main>
+<h1>Desempenho de vendas</h1>
+<p class="sub">Base sanitizada · <span id="cnt"></span> · valores em US$</p>
+
+<section class="filters" aria-label="Filtros">
+<div><label for="fm">Modelo Porsche</label><select id="fm"></select></div>
+<div><label for="fy">Ano do modelo</label><select id="fy"></select></div>
+<div><label for="fc">Cidade</label><select id="fc"></select></div>
+<div><label for="fp">Forma de pagamento</label><select id="fp"></select></div>
+<div><label for="fd1">Período · de</label><input type="date" id="fd1"></div>
+<div><label for="fd2">Período · até</label><input type="date" id="fd2"></div>
+<button class="reset" id="rs">Limpar filtros</button>
+</section>
+
+<section class="kpis" id="kpis"></section>
+
+<div class="grid">
+<div class="card"><h2>Ano do modelo mais vendido</h2><p class="q">Quantidade de vendas por ano do modelo no período filtrado</p><div id="years"></div></div>
+<div class="card"><h2>Modelos mais vendidos</h2><p class="q">Top 8 modelos no recorte atual</p><div id="models"></div></div>
+</div>
+
+<div class="grid">
+<div class="card" style="grid-column:1/-1"><h2>Principais modelos por cidade</h2><p class="q">Clique em uma cidade para filtrá-la</p>
+<div class="scroll"><table><thead><tr><th>Cidade</th><th>UF</th><th>Modelo(s) líder(es)</th><th class="n">Vendas</th><th class="n">Receita</th></tr></thead><tbody id="tb"></tbody></table></div>
+<button class="more" id="mo">Ver todas as cidades</button></div>
+</div>
+
+<div class="grid">
+<div class="card"><h2>Famílias mais populares</h2><p class="q">Agrupamento por linha (911, 718, Cayenne, Macan, Panamera, Taycan)</p><div id="fams"></div></div>
+<div class="card"><h2>Formas de pagamento</h2><p class="q">Participação por método</p><div id="pays"></div></div>
+</div>
+
+<div class="card"><h2>Insights de popularidade por cidade</h2><p class="q">Gerados automaticamente a partir dos filtros ativos</p><div class="ins" id="ins"></div>
+<p class="note" id="note"></p></div>
+</main>
+<script>
+const D=[{"id":6,"date":null,"model":"718 Cayman","year":2022,"price":79500,"km":9800,"pay":"Credit Card","city":"Boston","state":"MA","status":"Delivered"},{"id":7,"date":"2024-03-14","model":"911 Turbo S","year":2024,"price":235000,"km":1200,"pay":"Wire Transfer","city":"Seattle","state":"WA","status":"Delivered"},{"id":8,"date":"2024-04-18","model":"Cayenne Coupe","year":2023,"price":112750,"km":6400,"pay":"Financing","city":"Austin","state":"TX","status":"In Transit"},{"id":9,"date":null,"model":"Macan S","year":2021,"price":68900,"km":28,"pay":"Cash","city":"Denver","state":"CO","status":"Pending"},{"id":10,"date":"2024-05-22","model":"Taycan 4S","year":2024,"price":121000,"km":0,"pay":"Bank Transfer","city":"Los Angeles","state":"CA","status":"Delivered"},{"id":11,"date":"2024-08-06","model":"Panamera 4","year":2023,"price":104500,"km":14500,"pay":"Credit Card","city":"Miami","state":"FL","status":"Cancelled"},{"id":12,"date":"2024-07-11","model":"911 Carrera S","year":2020,"price":96300,"km":41000,"pay":"Lease","city":"New York","state":"NY","status":"Delivered"},{"id":13,"date":null,"model":"Cayenne E-Hybrid","year":2022,"price":89750,"km":11744,"pay":"Wire Transfer","city":"San Diego","state":"CA","status":"Pending Approval"},{"id":14,"date":"2024-08-19","model":"718 Boxster","year":2021,"price":73500,"km":22300,"pay":"Debit Card","city":"Chicago","state":"IL","status":"Shipped"},{"id":15,"date":"2024-09-02","model":"Macan GTS","year":2024,"price":95000,"km":3500,"pay":"Financing","city":"Phoenix","state":"AZ","status":"In Transit"},{"id":16,"date":"2024-09-17","model":"Taycan Turbo","year":2023,"price":153200,"km":11,"pay":"ACH Payment","city":"Dallas","state":"TX","status":"Delivered"},{"id":17,"date":null,"model":"911 GT3","year":2024,"price":241000,"km":750,"pay":"Wire Transfer","city":"Las Vegas","state":"NV","status":"Pending"},{"id":18,"date":"2024-05-11","model":"Panamera Turbo S","year":2022,"price":132000,"km":19250,"pay":"Cash","city":"San Jose","state":"CA","status":"Delivered"},{"id":19,"date":"2024-12-12","model":"Cayenne Turbo GT","year":2024,"price":188000,"km":2100,"pay":"Crypto Payment","city":"Houston","state":"TX","status":"Awaiting Delivery"},{"id":20,"date":"2024-12-25","model":"911 Carrera Cabriolet","year":2023,"price":127800,"km":12000,"pay":"Credit Card","city":"Atlanta","state":"GA","status":"Delivered"},{"id":21,"date":"2025-01-06","model":"Macan","year":2021,"price":58900,"km":33700,"pay":"Bank Transfer","city":"Orlando","state":"FL","status":"Pending"},{"id":22,"date":null,"model":"718 Spyder RS","year":2024,"price":164000,"km":900,"pay":"Financing","city":"Portland","state":"OR","status":"In Transit"},{"id":23,"date":"2025-02-14","model":"Taycan Cross Turismo","year":2023,"price":118500,"km":7800,"pay":"Wire Transfer","city":"Charlotte","state":"NC","status":"Delivered"},{"id":24,"date":null,"model":"Cayenne S","year":2022,"price":91300,"km":16000,"pay":"Credit Card","city":"Nashville","state":"TN","status":"Pending"},{"id":25,"date":"2025-03-21","model":"911 Targa 4S","year":2024,"price":158750,"km":2500,"pay":"Lease","city":"Minneapolis","state":"MN","status":"Delivered"},{"id":26,"date":"2025-03-28","model":"Panamera","year":2020,"price":72000,"km":49000,"pay":"Bank Transfer","city":"Philadelphia","state":"PA","status":"Cancelled"},{"id":27,"date":"2025-04-09","model":"Macan Electric","year":2025,"price":86500,"km":0,"pay":"Wire Transfer","city":"San Antonio","state":"TX","status":"Delivered"},{"id":28,"date":null,"model":"911 Dakar","year":2024,"price":270000,"km":1050,"pay":"Cash","city":"Salt Lake City","state":"UT","status":"Awaiting Pickup"},{"id":29,"date":"2025-05-12","model":"Taycan GTS","year":2023,"price":139000,"km":6250,"pay":"Financing","city":"Raleigh","state":"NC","status":"In Transit"},{"id":30,"date":"2025-06-18","model":"Cayenne","year":2021,"price":76800,"km":38400,"pay":"Credit Card","city":"Detroit","state":"MI","status":"Delivered"},{"id":31,"date":null,"model":"718 Cayman GT4 RS","year":2024,"price":173600,"km":400,"pay":"Wire Transfer","city":"Columbus","state":"OH","status":"Pending"},{"id":32,"date":"2025-07-07","model":"911 Carrera GTS","year":2022,"price":119900,"km":13600,"pay":"Cash","city":"Indianapolis","state":"IN","status":"Delivered"},{"id":33,"date":"2025-07-22","model":"Panamera 4 E-Hybrid","year":2023,"price":109250,"km":8900,"pay":"Lease","city":"Fort Worth","state":"TX","status":"In Transit"},{"id":34,"date":"2025-08-14","model":"Macan T","year":2022,"price":82000,"km":21750,"pay":"Wire Transfer","city":"Jacksonville","state":"FL","status":"Delivered"},{"id":35,"date":"2025-09-01","model":"Taycan Turbo S","year":2025,"price":214000,"km":0,"pay":"Crypto Payment","city":"San Diego","state":"CA","status":"Pending Review"},{"id":36,"date":null,"model":"911 Carrera","year":2024,"price":124500,"km":4800,"pay":"Credit Card","city":"Tampa","state":"FL","status":"Delivered"},{"id":37,"date":"2025-09-18","model":"Cayenne S","year":2023,"price":98200,"km":12200,"pay":"Bank Transfer","city":"Sacramento","state":"CA","status":"Pending"},{"id":38,"date":"2025-10-04","model":"Macan","year":2022,"price":67500,"km":24100,"pay":"Financing","city":"Cleveland","state":"OH","status":"Delivered"},{"id":39,"date":"2025-10-12","model":"Taycan","year":2025,"price":116900,"km":0,"pay":"Wire Transfer","city":"Milwaukee","state":"WI","status":"In Transit"},{"id":40,"date":"2025-10-29","model":"Panamera 4S","year":2024,"price":112000,"km":10,"pay":"Cash","city":"Kansas City","state":"MO","status":"Delivered"},{"id":41,"date":"2025-02-11","model":"718 Boxster","year":2021,"price":74000,"km":31000,"pay":"Debit Card","city":"Omaha","state":"NE","status":"Cancelled"},{"id":42,"date":"2025-11-16","model":"911 Turbo","year":2024,"price":198300,"km":2400,"pay":"Wire Transfer","city":"Albuquerque","state":"NM","status":"Awaiting Delivery"},{"id":43,"date":null,"model":"Cayenne Coupe","year":2023,"price":103750,"km":6773,"pay":"Wire Transfer","city":"Tucson","state":"AZ","status":"Pending Approval"},{"id":44,"date":null,"model":"Macan GTS","year":2024,"price":93600,"km":5800,"pay":"Financing","city":"Fresno","state":"CA","status":"Shipped"},{"id":45,"date":"2025-12-07","model":"Taycan 4S","year":2025,"price":129000,"km":0,"pay":"ACH Payment","city":"Virginia Beach","state":"VA","status":"In Transit"},{"id":46,"date":"2025-12-22","model":"Panamera Turbo","year":2022,"price":136000,"km":18400,"pay":"Credit Card","city":"Colorado Springs","state":"CO","status":"Delivered"},{"id":47,"date":null,"model":"911 GT3 RS","year":2024,"price":286500,"km":700,"pay":"Wire Transfer","city":"Arlington","state":"TX","status":"Pending"},{"id":48,"date":"2026-01-08","model":"Cayenne E-Hybrid","year":2023,"price":92800,"km":15000,"pay":"Lease","city":"Bakersfield","state":"CA","status":"Delivered"},{"id":49,"date":"2026-01-15","model":"Macan T","year":2022,"price":72400,"km":19750,"pay":"Cash","city":"Mesa","state":"AZ","status":"Awaiting Pickup"},{"id":50,"date":"2026-01-28","model":"Taycan Turbo","year":2025,"price":158500,"km":3200,"pay":"Crypto Payment","city":"Atlanta","state":"GA","status":"Delivered"},{"id":51,"date":"2026-02-03","model":"718 Cayman","year":2021,"price":69900,"km":27600,"pay":"Bank Transfer","city":"Long Beach","state":"CA","status":"Pending"},{"id":52,"date":null,"model":"911 Targa 4","year":2024,"price":141250,"km":2100,"pay":"Financing","city":"Oakland","state":"CA","status":"In Transit"},{"id":53,"date":"2026-02-19","model":"Panamera","year":2020,"price":71500,"km":52000,"pay":"Wire Transfer","city":"Tulsa","state":"OK","status":"Delivered"},{"id":54,"date":"2026-02-25","model":"Cayenne Turbo","year":2023,"price":146800,"km":11300,"pay":"Credit Card","city":"Wichita","state":"KS","status":"Pending"},{"id":55,"date":"2026-03-01","model":"Macan Electric","year":2025,"price":89700,"km":0,"pay":"Lease","city":"New Orleans","state":"LA","status":"Delivered"},{"id":56,"date":"2026-03-14","model":"911 Carrera S","year":2022,"price":104600,"km":15900,"pay":"Bank Transfer","city":"Honolulu","state":"HI","status":"Cancelled"},{"id":57,"date":null,"model":"Taycan GTS","year":2024,"price":142000,"km":6600,"pay":"Wire Transfer","city":"Anaheim","state":"CA","status":"Delivered"},{"id":58,"date":"2026-04-08","model":"Cayenne","year":2021,"price":78400,"km":40250,"pay":"Cash","city":"Henderson","state":"NV","status":"Awaiting Review"},{"id":59,"date":null,"model":"718 Spyder RS","year":2025,"price":169000,"km":850,"pay":"Financing","city":"Lexington","state":"KY","status":"In Transit"},{"id":60,"date":"2026-04-21","model":"911 Dakar","year":2024,"price":268900,"km":1400,"pay":"Credit Card","city":"Riverside","state":"CA","status":"Delivered"},{"id":61,"date":"2026-04-29","model":"Panamera 4","year":2023,"price":101300,"km":12700,"pay":"Wire Transfer","city":"Corpus Christi","state":"TX","status":"Pending"},{"id":62,"date":"2026-05-05","model":"Macan S","year":2021,"price":66750,"km":29800,"pay":"Cash","city":"St. Louis","state":"MO","status":"Delivered"},{"id":63,"date":"2026-05-14","model":"Taycan Cross Turismo","year":2024,"price":127900,"km":7500,"pay":"Lease","city":"Pittsburgh","state":"PA","status":"In Transit"},{"id":64,"date":"2026-05-23","model":"Cayenne Turbo GT","year":2025,"price":200000,"km":1950,"pay":"Wire Transfer","city":"Cincinnati","state":"OH","status":"Delivered"},{"id":65,"date":"2026-06-02","model":"911 Carrera Cabriolet","year":2023,"price":132000,"km":8800,"pay":"Crypto Payment","city":"Anchorage","state":"AK","status":"Pending Review"},{"id":66,"date":"2026-06-15","model":"718 Cayman GT4 RS","year":2024,"price":176400,"km":600,"pay":"Credit Card","city":"Plano","state":"TX","status":"Delivered"},{"id":67,"date":null,"model":"Panamera 4 E-Hybrid","year":2022,"price":108500,"km":16200,"pay":"Bank Transfer","city":"Newark","state":"NJ","status":"Cancelled"},{"id":68,"date":"2026-07-07","model":"Macan","year":2021,"price":59000,"km":36000,"pay":"Financing","city":"Greensboro","state":"NC","status":"Awaiting Delivery"},{"id":69,"date":"2026-07-20","model":"Taycan Turbo S","year":2025,"price":218000,"km":0,"pay":"Wire Transfer","city":"Lincoln","state":"NE","status":"Pending"},{"id":70,"date":null,"model":"Cayenne S","year":2024,"price":99950,"km":5300,"pay":"Debit Card","city":"Jersey City","state":"NJ","status":"Delivered"},{"id":71,"date":"2026-04-08","model":"911 Carrera GTS","year":2024,"price":121750,"km":5872,"pay":"Credit Card","city":"Chandler","state":"AZ","status":"Delivered"},{"id":72,"date":"2026-08-18","model":"718 Boxster GTS","year":2023,"price":91500,"km":13300,"pay":"Lease","city":"Reno","state":"NV","status":"Shipped"},{"id":73,"date":"2026-08-31","model":"Panamera Turbo S","year":2022,"price":134000,"km":20100,"pay":"Wire Transfer","city":"Buffalo","state":"NY","status":"In Transit"},{"id":74,"date":"2026-09-09","model":"Macan GTS","year":2024,"price":96800,"km":0,"pay":"ACH Payment","city":"Durham","state":"NC","status":"Delivered"},{"id":75,"date":"2026-09-17","model":"Taycan 4S","year":2025,"price":131600,"km":2900,"pay":"Wire Transfer","city":"Laredo","state":"TX","status":"Pending Approval"},{"id":76,"date":"2026-09-28","model":"Cayenne E-Hybrid","year":2023,"price":94300,"km":13100,"pay":"Cash","city":"Madison","state":"WI","status":"Delivered"},{"id":77,"date":"2026-10-06","model":"911 Turbo S","year":2025,"price":242000,"km":1100,"pay":"Crypto Payment","city":"Lubbock","state":"TX","status":"Awaiting Pickup"},{"id":78,"date":"2026-10-16","model":"718 Cayman S","year":2022,"price":82750,"km":22500,"pay":"Credit Card","city":"Toledo","state":"OH","status":"Cancelled"},{"id":79,"date":"2026-10-29","model":"Macan Electric","year":2026,"price":91300,"km":0,"pay":"Wire Transfer","city":"Irvine","state":"CA","status":"Delivered"},{"id":80,"date":"2026-11-03","model":"Panamera","year":2021,"price":79900,"km":44800,"pay":"Financing","city":"Garland","state":"TX","status":"Pending"},{"id":81,"date":null,"model":"Cayenne Coupe","year":2024,"price":111000,"km":6700,"pay":"Bank Transfer","city":"Irving","state":"TX","status":"In Transit"},{"id":82,"date":"2026-12-11","model":"911 Targa 4S","year":2023,"price":156500,"km":4200,"pay":"Cash","city":"Chesapeake","state":"VA","status":"Delivered"},{"id":83,"date":"2026-12-24","model":"Taycan","year":2025,"price":119900,"km":1250,"pay":"Lease","city":"Scottsdale","state":"AZ","status":"Pending"},{"id":84,"date":null,"model":"Macan T","year":2022,"price":73200,"km":18600,"pay":"Wire Transfer","city":"Norfolk","state":"VA","status":"Delivered"},{"id":85,"date":"2026-12-28","model":"911 GT3","year":2024,"price":224000,"km":3000,"pay":"Wire Transfer","city":"Boise","state":"ID","status":"Awaiting Delivery"},{"id":86,"date":"2027-01-15","model":"911 Carrera","year":2024,"price":126900,"km":7200,"pay":"Credit Card","city":"Orlando","state":"FL","status":"Delivered"},{"id":87,"date":"2027-01-29","model":"Cayenne","year":2023,"price":84500,"km":21400,"pay":"Bank Transfer","city":"San Jose","state":"CA","status":"Pending"},{"id":88,"date":"2027-02-11","model":"Macan S","year":2022,"price":69800,"km":26300,"pay":"Financing","city":"Tampa","state":"FL","status":"Delivered"},{"id":89,"date":null,"model":"Taycan 4S","year":2025,"price":132700,"km":0,"pay":"Wire Transfer","city":"Denver","state":"CO","status":"In Transit"},{"id":90,"date":"2027-03-05","model":"Panamera","year":2021,"price":81000,"km":42,"pay":"Cash","city":"Austin","state":"TX","status":"Delivered"},{"id":91,"date":"2027-03-18","model":"718 Cayman","year":2023,"price":78900,"km":17500,"pay":"Debit Card","city":"Seattle","state":"WA","status":"Cancelled"},{"id":92,"date":"2027-04-02","model":"911 Turbo S","year":2026,"price":249300,"km":900,"pay":"Wire Transfer","city":"Boston","state":"MA","status":"Awaiting Delivery"},{"id":93,"date":null,"model":"Cayenne Coupe","year":2024,"price":108750,"km":5530,"pay":"Wire Transfer","city":"Phoenix","state":"AZ","status":"Pending Approval"},{"id":94,"date":null,"model":"Macan Electric","year":2026,"price":92600,"km":0,"pay":"Financing","city":"Chicago","state":"IL","status":"Shipped"},{"id":95,"date":"2027-05-12","model":"Taycan Turbo","year":2025,"price":164000,"km":0,"pay":"ACH Payment","city":"Dallas","state":"TX","status":"In Transit"},{"id":96,"date":"2027-05-27","model":"Panamera 4S","year":2024,"price":119000,"km":13400,"pay":"Credit Card","city":"San Francisco","state":"CA","status":"Delivered"},{"id":97,"date":null,"model":"911 GT3","year":2026,"price":232500,"km":1700,"pay":"Wire Transfer","city":"Las Vegas","state":"NV","status":"Pending"},{"id":98,"date":"2027-06-18","model":"Cayenne E-Hybrid","year":2023,"price":96800,"km":14000,"pay":"Lease","city":"Charlotte","state":"NC","status":"Delivered"},{"id":99,"date":"2027-07-03","model":"Macan T","year":2022,"price":74400,"km":20750,"pay":"Cash","city":"Mesa","state":"AZ","status":"Awaiting Pickup"},{"id":100,"date":"2027-07-22","model":"Taycan GTS","year":2025,"price":148500,"km":5200,"pay":"Crypto Payment","city":"Atlanta","state":"GA","status":"Delivered"},{"id":101,"date":"2027-08-08","model":"718 Boxster","year":2021,"price":71900,"km":29600,"pay":"Bank Transfer","city":"Long Beach","state":"CA","status":"Pending"},{"id":102,"date":null,"model":"911 Targa 4","year":2024,"price":143250,"km":3100,"pay":"Financing","city":"Oakland","state":"CA","status":"In Transit"},{"id":103,"date":"2027-09-19","model":"Panamera Turbo","year":2020,"price":137500,"km":48000,"pay":"Wire Transfer","city":"Tulsa","state":"OK","status":"Delivered"},{"id":104,"date":"2027-09-25","model":"Cayenne Turbo GT","year":2025,"price":204800,"km":3300,"pay":"Credit Card","city":"Wichita","state":"KS","status":"Pending"},{"id":105,"date":"2027-10-01","model":"911 Dakar","year":2024,"price":271700,"km":1050,"pay":"Lease","city":"New Orleans","state":"LA","status":"Delivered"}];
+D.forEach(r=>r.fam=r.model.split(' ')[0]);
+const $=id=>document.getElementById(id);
+const usd=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+const cmp=(a,b)=>a.localeCompare(b,'pt-BR',{numeric:true});
+const uniq=k=>[...new Set(D.map(r=>r[k]))];
+function fill(id,vals,label){$(id).innerHTML='<option value="">'+label+'</option>'+vals.map(v=>`<option>${v}</option>`).join('')}
+fill('fm',uniq('model').sort(cmp),'Todos os modelos');
+fill('fy',uniq('year').sort(),'Todos os anos');
+fill('fc',uniq('city').sort(cmp),'Todas as cidades');
+fill('fp',uniq('pay').sort(cmp),'Todas as formas');
+const ids=['fm','fy','fc','fp','fd1','fd2'];
+let all=false;
+function count(a,k){const m={};a.forEach(r=>m[r[k]]=(m[r[k]]||0)+1);return Object.entries(m).sort((x,y)=>y[1]-x[1]||cmp(x[0],y[0]))}
+function bars(el,e,n,fmt){const mx=e.length?e[0][1]:1;$(el).innerHTML=e.slice(0,n).map((x,i)=>`<div class="row${i==0?' top':''}"><span title="${x[0]}">${x[0]}</span><div class="t"><i style="width:${x[1]/mx*100}%"></i></div><span>${fmt?fmt(x[1]):x[1]}</span></div>`).join('')}
+function render(){
+ const v=Object.fromEntries(ids.map(i=>[i,$(i).value]));
+ const f=D.filter(r=>(!v.fm||r.model==v.fm)&&(!v.fy||r.year==v.fy)&&(!v.fc||r.city==v.fc)&&(!v.fp||r.pay==v.fp)&&(!(v.fd1||v.fd2)||(r.date&&(!v.fd1||r.date>=v.fd1)&&(!v.fd2||r.date<=v.fd2))));
+ $('cnt').textContent=f.length+' de '+D.length+' vendas no recorte';
+ if(!f.length){['kpis','years','models','tb','fams','pays','ins'].forEach(i=>$(i).innerHTML='<div class="empty">Nenhuma venda para os filtros selecionados.</div>');$('note').textContent='';$('mo').style.display='none';return}
+ const rev=f.reduce((s,r)=>s+r.price,0),ym=count(f,'year'),mm=count(f,'model'),fm=count(f,'fam'),pm=count(f,'pay');
+ $('kpis').innerHTML=[['Vendas',f.length,'unidades'],['Receita',usd(rev),'total no recorte'],['Ticket médio',usd(rev/f.length),'por veículo'],['Modelo líder',mm[0][0],mm[0][1]+' venda(s)'],['Ano do modelo líder',ym[0][0],ym[0][1]+' venda(s)']].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+ const ys=count(f,'year').sort((a,b)=>a[0]-b[0]),my=Math.max(...ys.map(y=>y[1]));
+ $('years').innerHTML='<div class="cols">'+ys.map(y=>`<div class="col${y[1]==my?' top':''}"><b>${y[1]}</b><i style="height:${y[1]/my*78}%"></i><em>${y[0]}</em></div>`).join('')+'</div>';
+ bars('models',mm,8);bars('fams',fm,6);
+ bars('pays',pm,9,n=>Math.round(n/f.length*100)+'%');
+ // cidades
+ const cm={};f.forEach(r=>{(cm[r.city]=cm[r.city]||{city:r.city,st:r.state,n:0,rev:0,m:{},p:{}});const c=cm[r.city];c.n++;c.rev+=r.price;c.m[r.model]=(c.m[r.model]||0)+1;c.p[r.pay]=(c.p[r.pay]||0)+1;c.f=c.f||{};c.f[r.fam]=(c.f[r.fam]||0)+1});
+ const cs=Object.values(cm).sort((a,b)=>b.n-a.n||b.rev-a.rev||cmp(a.city,b.city));
+ const lead=o=>{const e=Object.entries(o).sort((x,y)=>y[1]-x[1]||cmp(x[0],y[0])),t=e.filter(x=>x[1]==e[0][1]).map(x=>x[0]);return t.length>2?t.slice(0,2).join(' · ')+' +'+(t.length-2):t.join(' · ')};
+ const show=all?cs:cs.slice(0,10);
+ $('tb').innerHTML=show.map(c=>`<tr class="c" data-c="${c.city}"><td><b>${c.city}</b></td><td>${c.st}</td><td>${lead(c.m)}</td><td class="n">${c.n}</td><td class="n">${usd(c.rev)}</td></tr>`).join('');
+ $('mo').style.display=cs.length>10?'':'none';$('mo').textContent=all?'Mostrar menos':'Ver todas as '+cs.length+' cidades';
+ // insights
+ const st=count(f,'state'),top=cs.slice(0,6);
+ const I=[[`Família líder: ${fm[0][0]}`,`${Math.round(fm[0][1]/f.length*100)}% das vendas (${fm[0][1]} de ${f.length}).`],
+ [`Estado líder: ${st[0][0]}`,`${st[0][1]} vendas, ${Math.round(st[0][1]/f.length*100)}% do total.`],
+ [`Pagamento preferido: ${pm[0][0]}`,`${Math.round(pm[0][1]/f.length*100)}% das transações.`]];
+ top.forEach(c=>{const fl=lead(c.f),pl=lead(c.p);I.push([`${c.city} (${c.st}): ${fl}`,`${c.n} venda(s), ticket médio ${usd(c.rev/c.n)}. Pagamento mais usado: ${pl}.`])});
+ $('ins').innerHTML=I.map(i=>`<div class="in"><b>${i[0]}</b><span>${i[1]}</span></div>`).join('');
+ const nd=f.filter(r=>!r.date).length;
+ $('note').textContent=`Amostra pequena: ${cs.length} cidades para ${f.length} vendas, então muitas cidades têm 1–3 vendas e empates são comuns; trate os rankings por cidade como indicativos. `+(nd?`${nd} venda(s) com data inválida ficam fora quando um período é aplicado.`:'');
+}
+ids.forEach(i=>$(i).addEventListener('input',render));
+$('rs').onclick=()=>{ids.forEach(i=>$(i).value='');render()};
+$('mo').onclick=()=>{all=!all;render()};
+$('tb').addEventListener('click',e=>{const t=e.target.closest('tr');if(t){$('fc').value=t.dataset.c;render();scrollTo({top:0,behavior:'smooth'})}});
+render();
+</script>
+</body>
+</html>
